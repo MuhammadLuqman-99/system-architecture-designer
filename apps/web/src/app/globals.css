@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #0a0d10;
+  color: #dee3ea;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  background: #0a0d10;
+}
+
+.panel {
+  border: 1px solid #28323e;
+  background: #11161b;
+}
+
+.panel-muted {
+  border: 1px solid #1c242d;
+  background: #161d24;
+}
+
+.btn {
+  border: 1px solid #28323e;
+  background: #161d24;
+  color: #dee3ea;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.1rem;
+}
+
+.btn:hover {
+  background: #1c242d;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  border-color: #4c7a9a;
+  background: #1a2a36;
+}
+
+.btn-accent:hover {
+  background: #223748;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid #28323e;
+  background: #0f1418;
+  color: #dee3ea;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.65rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: #a4afbc;
+  margin-bottom: 0.25rem;
+}
+
+.rf-node {
+  border: 1px solid #3a4655;
+  background: #171f27;
+  border-radius: 0.5rem;
+}
+
+.rf-node.selected {
+  border-color: #5d8bac;
+}
+
+.rf-edge-path {
+  stroke-dasharray: 8;
+  animation: edge-flow 1.8s linear infinite;
+}
+
+@keyframes edge-flow {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "system-architecture-designer",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @arch/web",
+    "dev:api": "npm run dev --workspace @arch/api",
+    "build": "npm run build --workspace @arch/shared && npm run build --workspace @arch/api && npm run build --workspace @arch/web",
+    "lint": "npm run lint --workspace @arch/web && npm run lint --workspace @arch/api",
+    "typecheck": "npm run typecheck --workspace @arch/shared && npm run typecheck --workspace @arch/api && npm run typecheck --workspace @arch/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
