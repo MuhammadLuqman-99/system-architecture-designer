@@ -10,7 +10,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@arch/shared": "*",
     "@xyflow/react": "^12.3.5",
     "@supabase/supabase-js": "^2.48.1",
     "html-to-image": "^1.11.13",

@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { buildServer } from "../src/app";
+import { buildServer } from "../src/app.js";
 
 const app = buildServer();
 const ready = app.ready();

@@ -1,5 +1,5 @@
-import { buildServer } from "./app";
-import { env } from "./env";
+import { buildServer } from "./app.js";
+import { env } from "./env.js";
 
 async function main() {
   const app = buildServer();

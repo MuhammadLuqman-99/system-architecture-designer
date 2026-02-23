@@ -47,9 +47,11 @@ export function CustomEdge({
               transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`,
               pointerEvents: "none"
             }}
-            className={`px-2 py-1 rounded text-xs border ${
-              selected ? "border-app-400 bg-app-850" : "border-app-700 bg-app-900"
-            } text-app-200`}
+            className={`px-2.5 py-1 rounded-md text-xs border shadow-lg backdrop-blur-sm ${
+              selected
+                ? "border-accent-400 bg-[rgba(45,67,89,0.88)] text-app-100"
+                : "border-app-700 bg-[rgba(19,28,38,0.85)] text-app-200"
+            }`}
           >
             {String(label)}
           </div>

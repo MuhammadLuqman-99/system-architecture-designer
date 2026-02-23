@@ -1,3 +1,3 @@
-import { diagramStateSchema } from "@arch/shared";
+import { diagramStateSchema } from "@/shared";
 
 export { diagramStateSchema };

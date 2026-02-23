@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentDefinition, DiagramState } from "@arch/shared";
+import type { ComponentDefinition, DiagramState } from "@/shared";
 import {
   applyEdgeChanges,
   applyNodeChanges,
@@ -56,6 +56,7 @@ interface DiagramStore {
   updateSelectedNodeLabel: (label: string) => void;
   updateSelectedEdgeLabel: (label: string) => void;
   toggleSelectedEdgeAnimation: () => void;
+  removeSelected: () => void;
   toggleGrid: () => void;
   alignSelectedLeft: () => void;
   alignSelectedTop: () => void;
@@ -180,6 +181,41 @@ export const useDiagramStore = create<DiagramStore>((set, get) => ({
         edges: state.edges.map((edge) =>
           edge.id === state.selectedEdgeId ? { ...edge, animated: !edge.animated } : edge
         )
+      };
+    });
+  },
+  removeSelected: () => {
+    set((state) => {
+      const selectedNodeIds = new Set(
+        state.nodes.filter((node) => node.selected).map((node) => node.id)
+      );
+      if (state.selectedNodeId) {
+        selectedNodeIds.add(state.selectedNodeId);
+      }
+
+      const selectedEdgeIds = new Set(
+        state.edges.filter((edge) => edge.selected).map((edge) => edge.id)
+      );
+      if (state.selectedEdgeId) {
+        selectedEdgeIds.add(state.selectedEdgeId);
+      }
+
+      if (selectedNodeIds.size === 0 && selectedEdgeIds.size === 0) {
+        return state;
+      }
+
+      const nextNodes = state.nodes.filter((node) => !selectedNodeIds.has(node.id));
+      const nextEdges = state.edges.filter((edge) => {
+        if (selectedEdgeIds.has(edge.id)) return false;
+        if (selectedNodeIds.has(edge.source) || selectedNodeIds.has(edge.target)) return false;
+        return true;
+      });
+
+      return {
+        nodes: nextNodes,
+        edges: nextEdges,
+        selectedNodeId: null,
+        selectedEdgeId: null
       };
     });
   },

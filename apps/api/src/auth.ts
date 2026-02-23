@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { createRemoteJWKSet, jwtVerify } from "jose";
-import { env } from "./env";
+import { env } from "./env.js";
 
 const jwks = createRemoteJWKSet(new URL(env.supabaseJwksUrl));
 

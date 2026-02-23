@@ -1,7 +1,12 @@
 "use client";
 
 import { useMemo, useState, type DragEvent } from "react";
-import { CATEGORY_LABELS, COMPONENT_CATALOG, type ComponentCategory, type ComponentDefinition } from "@arch/shared";
+import {
+  CATEGORY_LABELS,
+  COMPONENT_CATALOG,
+  type ComponentCategory,
+  type ComponentDefinition
+} from "@/shared";
 
 interface PalettePanelProps {
   onDragStart: (component: ComponentDefinition, event: DragEvent<HTMLButtonElement>) => void;
@@ -23,39 +28,55 @@ export function PalettePanel({ onDragStart }: PalettePanelProps) {
       return {
         category,
         label: CATEGORY_LABELS[category],
-        items
+        items,
+        total: COMPONENT_CATALOG.filter((item) => item.category === category).length
       };
     });
   }, [query]);
 
   return (
-    <aside className="panel w-[300px] h-full overflow-y-auto">
-      <div className="p-3 border-b border-app-700">
-        <p className="text-xs uppercase tracking-[0.15em] text-app-400">Components</p>
+    <aside className="panel w-full lg:w-[300px] h-full overflow-y-auto lg:border-r border-b lg:border-b-0 border-app-700/70">
+      <div className="p-3 border-b border-app-700/70 sticky top-0 z-10 backdrop-blur bg-app-900/85">
+        <p className="text-[11px] uppercase tracking-[0.16em] text-app-300">Component Palette</p>
+        <p className="text-xs text-app-400 mt-1">Drag any item to the canvas</p>
         <input
           className="input mt-2"
-          placeholder="Search components..."
+          placeholder="Search by name or description..."
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
       </div>
       <div className="p-3 space-y-4">
         {grouped.map((section) => (
-          <section key={section.category}>
-            <h3 className="text-xs uppercase tracking-[0.12em] text-app-400 mb-2">{section.label}</h3>
+          <section key={section.category} className="panel-muted rounded-xl p-2.5">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <h3 className="text-xs uppercase tracking-[0.13em] text-app-300">{section.label}</h3>
+              <span className="text-[10px] px-2 py-0.5 rounded-full border border-app-700 text-app-400">
+                {section.items.length}/{section.total}
+              </span>
+            </div>
             <div className="space-y-2">
               {section.items.map((item) => (
                 <button
                   key={item.id}
-                  className="panel-muted w-full rounded-md p-2 text-left hover:bg-app-800 transition-colors"
+                  className="panel-muted w-full rounded-lg p-2.5 text-left transition-colors"
                   draggable
                   onDragStart={(event) => onDragStart(item, event)}
                 >
-                  <p className="text-sm text-app-100">{item.label}</p>
-                  <p className="text-xs text-app-400 mt-1">{item.description}</p>
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-sm text-app-100 font-medium">{item.label}</p>
+                    <span className="text-[10px] uppercase tracking-[0.08em] text-app-400 border border-app-700 rounded px-1.5 py-0.5">
+                      {item.id}
+                    </span>
+                  </div>
+                  <p className="text-xs text-app-300 mt-1.5 leading-relaxed">{item.description}</p>
                 </button>
               ))}
-              {section.items.length === 0 ? <p className="text-xs text-app-400">No matches</p> : null}
+              {section.items.length === 0 ? (
+                <p className="text-xs text-app-400 border border-dashed border-app-700 rounded-lg px-2 py-2">
+                  No matching components in this group.
+                </p>
+              ) : null}
             </div>
           </section>
         ))}

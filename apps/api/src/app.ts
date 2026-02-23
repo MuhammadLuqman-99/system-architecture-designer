@@ -8,12 +8,12 @@ import {
   createDiagramBodySchema,
   createVersionBodySchema,
   updateDiagramBodySchema
-} from "@arch/shared";
+} from "./shared/index.js";
 import { z } from "zod";
-import { requireAuth } from "./auth";
-import { supabaseAdmin } from "./db";
-import { env } from "./env";
-import type { AuthenticatedRequest } from "./types";
+import { requireAuth } from "./auth.js";
+import { supabaseAdmin } from "./db.js";
+import { env } from "./env.js";
+import type { AuthenticatedRequest } from "./types.js";
 
 const listQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).optional().default(20),

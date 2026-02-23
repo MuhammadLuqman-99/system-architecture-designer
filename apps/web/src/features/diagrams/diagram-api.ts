@@ -1,4 +1,4 @@
-import type { DiagramState } from "@arch/shared";
+import type { DiagramState } from "@/shared";
 import { apiFetch } from "@/lib/api-client";
 
 export interface DiagramSummary {
